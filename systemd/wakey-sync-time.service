@@ -1,0 +1,16 @@
+# Unité systemd *utilisateur* : met le Wakey à l'heure de la machine.
+# Installation : voir README.md (section « Mise à l'heure automatique »).
+[Unit]
+Description=Mise à l'heure du réveil Soundcore Wakey
+# Le réveil peut être occupé (téléphone connecté) : 5 essais espacés de 2 min.
+StartLimitIntervalSec=15min
+StartLimitBurst=5
+
+[Service]
+Type=oneshot
+# N'envoyer l'heure que si l'horloge de la machine est synchronisée (NTP) ;
+# sinon l'étape échoue et le service est relancé plus tard.
+ExecStartPre=/bin/sh -c 'timedatectl show -p NTPSynchronized --value | grep -qx yes'
+ExecStart=%h/.local/bin/wakey sync-time
+Restart=on-failure
+RestartSec=2min

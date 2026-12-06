@@ -1,0 +1,13 @@
+[Unit]
+Description=Mise à l'heure quotidienne du réveil Soundcore Wakey
+
+[Timer]
+# 03:30 : juste après les changements d'heure été/hiver (dernier dimanche de
+# mars et d'octobre, entre 2 h et 3 h), loin des alarmes du matin.
+OnCalendar=*-*-* 03:30:00
+# Rattraper un passage manqué (Pi éteint à 03:30) au démarrage suivant.
+Persistent=true
+RandomizedDelaySec=5min
+
+[Install]
+WantedBy=timers.target

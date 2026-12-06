@@ -1,0 +1,10 @@
+__pycache__/
+*.pyc
+*.egg-info/
+.venv/
+build/
+dist/
+# Journaux HCI Bluetooth : contiennent des clés d'appairage
+*.btsnoop
+*.log
+*.zip
