@@ -26,7 +26,7 @@ Source : `sdptool browse AA:BB:CC:DD:EE:FF` depuis le Pi 4, le 2026-12-05. ✅
 
 ## Transport de contrôle
 
-- ✅ L'UUID du canal 2 appartient à la famille vendeur Soundcore. OpenSCQ30
+- ✅ L'UUID du canal 2 appartient à la famille vendeur Soundcore. [OpenSCQ30](https://github.com/Oppzippy/OpenSCQ30)
   (`lib/src/devices/soundcore.rs`, commit 9c47abe) reconnaît le préfixe
   `0cf12d31-fac3-4553-bd80-d6832e7` ; les derniers chiffres donnent le modèle
   (`…3116` = A3116). Ici `…3300` = A3300.

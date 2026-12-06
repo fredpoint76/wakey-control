@@ -119,3 +119,20 @@ python3 tools/parse_btsnoop.py captures/session-A.btsnoop --mac AA:BB:CC:DD:EE:F
 - `tools/replay.py` : rejoue des trames capturées.
 - `captures/` : procédure de capture et scénarios. **Ne publie pas les fichiers
   `.btsnoop`** : ils contiennent la clé d'appairage du téléphone.
+
+## Remerciements
+
+Ce projet s'appuie sur le travail d'**[OpenSCQ30](https://github.com/Oppzippy/OpenSCQ30)**
+(Oppzippy et contributeurs, GPL-3.0), application libre qui pilote les casques,
+écouteurs et enceintes Soundcore. Sa liste d'UUID (`lib/src/devices/soundcore.rs`)
+a permis d'identifier le canal de commande propriétaire du Wakey
+(`0cf12d31-fac3-4553-bd80-d6832e7b3300`), et son format de trames a servi de point de
+comparaison pour décoder celui du réveil (voir [docs/protocol.md](docs/protocol.md)). Aucun
+code d'OpenSCQ30 n'est repris ici.
+
+Projet indépendant, sans lien avec Anker ni Soundcore. « Soundcore » et « Wakey » sont
+des marques de leurs propriétaires.
+
+## Licence
+
+[GNU GPL v3.0](LICENSE) ou toute version ultérieure.

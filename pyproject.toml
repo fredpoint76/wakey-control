@@ -9,6 +9,7 @@ description = "Pilotage du réveil Soundcore Wakey (A3300) en Bluetooth depuis L
 readme = "README.md"
 requires-python = ">=3.11"
 dependencies = ["typer>=0.12"]
+classifiers = ["License :: OSI Approved :: GNU General Public License v3 or later (GPLv3+)"]
 
 [project.optional-dependencies]
 test = ["pytest"]
