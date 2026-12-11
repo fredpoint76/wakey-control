@@ -591,12 +591,12 @@ def alarms_delete(
 
 @alarms_app.command("preview")
 def alarms_preview(level: int = typer.Argument(6, min=0, max=31, help="volume 0-31")):
-    """Faire entendre la tonalité d'alarme ~20 s au volume donné."""
+    """Règle le volume de TOUTES les alarmes et en fait entendre un aperçu."""
     with connect() as w:
         w.t.request(frame_alarm_preview(level))
         for _ in w.t.listen(20):
             pass
-    typer.echo(f"pré-écoute au volume {level}")
+    typer.echo(f"volume des alarmes : {level}")
 
 
 def run():

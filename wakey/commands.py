@@ -126,6 +126,7 @@ class DeviceState:
     serial: str = ""
     brightness: int | None = None
     volume: int | None = None  # volume actuel (suit aussi les boutons du réveil)
+    alarm_volume: int | None = None  # volume commun à toutes les alarmes (02 83)
     radio_on: bool = False
     station: bytes = b""  # station radio courante (2 octets)
     presets: list[bytes] = field(default_factory=list)  # stations mémorisées
@@ -157,6 +158,8 @@ class DeviceState:
                     count = rec[34]
                     st.presets = [bytes(rec[35 + 2 * i:37 + 2 * i]) for i in range(count)
                                   if 37 + 2 * i <= len(rec)]
+                    if len(rec) > 35 + 2 * count:
+                        st.alarm_volume = rec[35 + 2 * count]
                 st.unknown.append(rec)
             elif rec[0] == 0x01:
                 st.alarms.append(Alarm.parse(rec))
@@ -281,7 +284,7 @@ def frame_alarm_delete(alarm: Alarm) -> bytes:
 
 
 def frame_alarm_preview(level: int) -> bytes:
-    """02 83 : fait entendre la tonalité d'alarme au volume `level`."""
+    """02 83 : règle le volume commun à toutes les alarmes, avec pré-écoute sonore."""
     if not 0 <= level <= 31:
         raise WakeyError("volume : 0 à 31")
     return build(CMD_ALARM_PREVIEW, bytes([level]))
@@ -337,6 +340,11 @@ class Wakey:
 
     def set_volume(self, level: int) -> None:
         self._request(frame_volume(level))
+
+    def set_alarm_volume(self, level: int) -> None:
+        """Volume commun à toutes les alarmes. Le réveil joue un aperçu d'environ 5 s,
+        pendant lequel il ne répond pas à `state()` : se déconnecter d'abord."""
+        self._request(frame_alarm_preview(level))
 
     def radio(self, station: bytes | None) -> None:
         """Allume la radio sur `station` (2 octets), ou l'éteint si None."""

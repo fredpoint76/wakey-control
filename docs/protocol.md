@@ -82,8 +82,9 @@ avec les heures notées pendant la capture.
 | `02 84` | ← | `E` + id création + **nouvel id modification** | | ✅ structure |
 | `02 89` | → | id création (4) + `OP` + id modification (4) + `EN Y hh mm JOURS SRC T1 T2 SM X` + nom ASCII | **créer (`OP=00`) / modifier (`OP=01`) une alarme** (essais du 2026-12-05/06 ; `OP` 02, 03, ff : sans effet visible). Les octets après `EN` reprennent les offsets 13–21 de l'enregistrement d'alarme ; `Y` n'est pas stocké | ✅ |
 | `02 85` | → | id création (4) | **supprimer une alarme** (essai du 2026-12-05, `Vol` supprimée puis absente de l'état) | ✅ |
-| `02 83` | → | `VV` | **pré-écoute de la tonalité** au volume `VV` (entendu à 1 et 10 ; corps vide = fort). Coupée par la commande suivante ou la déconnexion | ✅ |
-| `02 87` | → | ? | acquittée, aucun effet visible | ❓ |
+| `02 83` | → | `VV` | **volume des alarmes** (commun à toutes), avec pré-écoute au volume `VV`. Capture D (2026-12-11) : dernier envoi `04` avant l'alarme de 15:40, `14` (20) avant celle de 15:43, différence entendue. Relu dans l'état, octet `35 + 2 × nb de stations`. Corps vide = pré-écoute forte. Pendant la pré-écoute (environ 5 s), le réveil ne répond pas à `01 83`. Coupée par la commande suivante ou la déconnexion | ✅ pour les alarmes radio |
+| `02 86` | → | `SRC R1 R2` | pré-écoute du son d'une alarme (`00 a6 27` = radio 101,5) ; l'écho `03 81` suit | ❓ probable |
+| `02 87` | → | vide | fin de la pré-écoute `02 86` (capture D : envoyé après chaque pré-écoute) | ❓ probable |
 | `02 88` | ← | id création | notification après chaque modification d'alarme : id de la **prochaine alarme** (même valeur que la fin de l'enregistrement `00`) | ✅ probable |
 
 ### Groupe 03 — son
@@ -162,7 +163,7 @@ Le corps de chaque fragment commence par un octet de type.
 | 17 | 1 | `00` | **source** : `00` = radio, `01` = tonalité ✅ |
 | 18 | 2 | `a6 27` | radio : **station** (fréquence FM, pas de 10 kHz, LE) ✅. Tonalité : 18 = **n° de tonalité 1–10** dans l'ordre de l'appli (01 Mélodie au piano, 02 Horloge digitale, 03 Céleste, 04 Mélodie, 05 Entraînante, 06 Sonnette d'alarme, 07 Échos, 08 Halo, 09 Nature, 0a Xylophone ; 01 et 0a vérifiés) ; 19 = **nombre de snooze** (x3 vérifié) |
 | 20 | 1 | `00` | **durée du snooze en minutes** ✅ (7 et 5 vérifiés ; sonnerie reprise 5 min après le bouton) |
-| 21 | 1 | `00` | ? (pas le volume : une alarme à `09` a sonné au volume du réveil, 3) |
+| 21 | 1 | `00` | ? (pas le volume : identique pour deux alarmes réglées à des volumes différents, capture D) |
 | 22 | … | `Vendredi` | nom ASCII, éventuellement vide |
 
 Alarmes présentes dans la capture : « Semaine » 06:55 `0f`, sans nom 08:00 `60`,
@@ -189,7 +190,7 @@ corps de `01 86`).
 
 1. `01 85` et `01 86` : interrupteurs basculés entre la luminosité et le volume, hors script. Il faut une capture ciblée avec les heures.
 2. Rôle de l'octet final `XX` de `01 81` (`01` les deux fois).
-3. Volume propre à une alarme radio : aucun octet trouvé ; l'alarme à tonalité sonne au volume du réveil, un peu plus fort au snooze suivant.
+3. Volume des alarmes : global (`02 83`), aucun volume par alarme. À vérifier : une alarme à tonalité avait semblé sonner au volume du réveil (3), ce qui ne colle pas.
 4. Bruit blanc depuis le Pi : il faudrait diffuser des fichiers audio vers le réveil en A2DP (appairage + PipeWire/BlueALSA), à tester.
-5. Octet 21 de l'alarme, `04 83`, `03 88`, `02 87`, `05 01` : rôle inconnu.
+5. Octet 21 de l'alarme, `04 83`, `03 88`, `05 01` : rôle inconnu.
 6. `01 82` avec `C=00` : la valeur survit-elle à une reconnexion ? (lire l'état après `brightness-1` seul).

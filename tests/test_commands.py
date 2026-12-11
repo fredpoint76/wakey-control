@@ -4,6 +4,7 @@ réponse d'état est masqué ; le reste est réel."""
 
 import datetime as dt
 import sys
+import types
 import unittest
 from pathlib import Path
 
@@ -145,6 +146,13 @@ class NewFramesTest(unittest.TestCase):
         self.assertEqual(c.frame_sleep(False).hex(), "08ee00000004810b000000")
         self.assertEqual(c.frame_sleep_duration(1800).hex(), "08ee00000004820b000807")
         self.assertEqual(c.frame_alarm_preview(10).hex(), "08ee00000002830a000a")
+
+    def test_alarm_volume(self):
+        # état relu le 2026-12-11 après 02 83 14 (n° de série remplacé)
+        rec = bytes.fromhex("00302e362e30" + "30" * 16 + "010500000807000000"
+                            "06a62706a6274c221e2336290e29862414e551125f")
+        st = c.DeviceState.parse([types.SimpleNamespace(index=0, body=rec)])
+        self.assertEqual((st.volume, st.alarm_volume, len(st.presets)), (6, 20, 6))
 
     def test_timer_state(self):
         info = bytearray(STATE_RESPONSE[0].body)

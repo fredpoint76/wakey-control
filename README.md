@@ -58,7 +58,7 @@ wakey alarms set Boulot --time 06:50 --tone 1   # seules les options données ch
 wakey alarms enable 2            # par numéro (alarms list) ou par nom
 wakey alarms disable Vendredi
 wakey alarms delete Boulot       # demande confirmation (-y pour l'éviter)
-wakey alarms preview 6           # fait entendre la tonalité ~20 s au volume 6
+wakey alarms preview 6           # règle le volume de TOUTES les alarmes à 6, avec aperçu sonore
 wakey raw 08ee00000001830a0000   # trame brute (debug)
 ```
 
